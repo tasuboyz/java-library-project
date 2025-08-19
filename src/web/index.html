@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>📚 Digital Library Hub</title>
+  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-book-open"></i>
+          <h1>Digital Library</h1>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <i class="fas fa-books"></i>
+            <span id="totalBooks">0</span>
+            <small>Libri</small>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-users"></i>
+            <span id="totalUsers">0</span>
+            <small>Utenti</small>
+          </div>
+          <div class="stat-card">
+            <i class="fas fa-handshake"></i>
+            <span id="totalLoans">0</span>
+            <small>Prestiti</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+      <button class="nav-btn" data-tab="books"><i class="fas fa-book"></i> Libri</button>
+      <button class="nav-btn" data-tab="users"><i class="fas fa-users"></i> Utenti</button>
+      <button class="nav-btn" data-tab="loans"><i class="fas fa-exchange-alt"></i> Prestiti</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Dashboard Tab -->
+      <section id="dashboard" class="tab-content active">
+        <div class="dashboard-grid">
+          <div class="card quick-actions">
+            <h3><i class="fas fa-bolt"></i> Azioni Rapide</h3>
+            <div class="action-buttons">
+              <button class="action-btn" id="quickAddBook">
+                <i class="fas fa-plus"></i> Nuovo Libro
+              </button>
+              <button class="action-btn" id="quickAddUser">
+                <i class="fas fa-user-plus"></i> Nuovo Utente
+              </button>
+              <button class="action-btn" id="quickLoan">
+                <i class="fas fa-handshake"></i> Prestito
+              </button>
+            </div>
+          </div>
+          
+          <div class="card recent-activity">
+            <h3><i class="fas fa-clock"></i> Attività Recente</h3>
+            <div id="recentActivity" class="activity-list">
+              <div class="activity-item">
+                <i class="fas fa-info-circle"></i>
+                <span>Sistema avviato</span>
+                <small>ora</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="card popular-books">
+            <h3><i class="fas fa-star"></i> Libri Popolari</h3>
+            <div id="popularBooks" class="book-list-mini"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Books Tab -->
+      <section id="books" class="tab-content">
+        <div class="section-header">
+          <h2><i class="fas fa-book"></i> Gestione Libri</h2>
+          <button class="btn-primary" id="showAddBook">
+            <i class="fas fa-plus"></i> Aggiungi Libro
+          </button>
+        </div>
+        
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchBooks" placeholder="Cerca libri per titolo o autore...">
+        </div>
+
+        <div id="booksGrid" class="books-grid"></div>
+      </section>
+
+      <!-- Users Tab -->
+      <section id="users" class="tab-content">
+        <div class="section-header">
+          <h2><i class="fas fa-users"></i> Gestione Utenti</h2>
+          <button class="btn-primary" id="showAddUser">
+            <i class="fas fa-user-plus"></i> Aggiungi Utente
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchUsers" placeholder="Cerca utenti per nome o email...">
+        </div>
+
+        <div id="usersGrid" class="users-grid"></div>
+      </section>
+
+      <!-- Loans Tab -->
+      <section id="loans" class="tab-content">
+        <div class="section-header">
+          <h2><i class="fas fa-exchange-alt"></i> Gestione Prestiti</h2>
+        </div>
+        
+        <div class="loan-section">
+          <div class="card">
+            <h3>Nuovo Prestito</h3>
+            <div class="loan-form">
+              <select id="loanUser" class="select-field">
+                <option value="">Seleziona utente...</option>
+              </select>
+              <select id="loanBook" class="select-field">
+                <option value="">Seleziona libro...</option>
+              </select>
+              <button id="btnBorrow" class="btn-success">
+                <i class="fas fa-handshake"></i> Presta
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Restituzione</h3>
+            <div class="loan-form">
+              <select id="returnUser" class="select-field">
+                <option value="">Seleziona utente...</option>
+              </select>
+              <select id="returnBook" class="select-field">
+                <option value="">Seleziona libro...</option>
+              </select>
+              <button id="btnReturn" class="btn-warning">
+                <i class="fas fa-undo"></i> Restituisci
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="activeLoans" class="active-loans"></div>
+      </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="modalAddBook" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-book"></i> Aggiungi Nuovo Libro</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <form id="addBookForm" class="modal-form">
+          <div class="form-group">
+            <label>Titolo</label>
+            <input type="text" id="bookTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Autore</label>
+            <input type="text" id="bookAuthor" required>
+          </div>
+          <div class="form-group">
+            <label>ISBN</label>
+            <input type="text" id="bookIsbn">
+          </div>
+          <div class="form-group">
+            <label>Anno di Pubblicazione</label>
+            <input type="number" id="bookYear" min="1000" max="2030">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary modal-cancel">Annulla</button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-save"></i> Salva
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modalAddUser" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-user"></i> Aggiungi Nuovo Utente</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <form id="addUserForm" class="modal-form">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="userName" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="userEmail" required>
+          </div>
+          <div class="form-group">
+            <label>Età</label>
+            <input type="number" id="userAge" min="1" max="120">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary modal-cancel">Annulla</button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-save"></i> Salva
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Caricamento...</p>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
